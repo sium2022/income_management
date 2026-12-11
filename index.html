@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Monthly Budget Calculator</title>
+  <title>Custom Budget Calculator</title>
   <style>
     body {
       font-family: sans-serif;
@@ -12,20 +12,34 @@
       padding: 20px;
       line-height: 1.6;
     }
-    input, button {
+    .input-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+    input {
       width: 100%;
       padding: 10px;
-      margin: 8px 0 16px 0;
       box-sizing: border-box;
       font-size: 16px;
     }
     button {
+      width: 100%;
+      padding: 10px;
+      background-color: #28a745;
+      color: white;
+      border: none;
       cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 10px;
+      margin-top: 20px;
     }
     td {
       border-bottom: 1px solid #ddd;
@@ -39,57 +53,76 @@
 </head>
 <body>
 
-  <h2>Monthly Budget</h2>
+  <h2>Custom Budget Calculator</h2>
 
-  <label for="miInput">Monthly Income (MI):</label>
-  <input type="number" id="miInput" placeholder="Enter amount (e.g. 50000)">
+  <div class="input-group">
+    <label for="miInput">Monthly Income (MI):</label>
+    <input type="number" id="miInput" placeholder="যেমন: 50000">
+  </div>
+
+  <div class="input-group">
+    <label for="mcPercent">Monthly Cost (MC) %:</label>
+    <input type="number" id="mcPercent" value="70">
+  </div>
+
+  <div class="input-group">
+    <label for="msPercent">Monthly Savings (MS) %:</label>
+    <input type="number" id="msPercent" value="20">
+  </div>
+
+  <div class="input-group">
+    <label for="selfPercent">For Self (S) %:</label>
+    <input type="number" id="selfPercent" value="10">
+  </div>
   
   <button onclick="calculateBudget()">Calculate</button>
 
   <table>
     <tr>
-      <td>Daan (10%)</td>
+      <td>Daan (D - 10%)</td>
       <td id="daanOut">0</td>
     </tr>
     <tr>
-      <td>Remaining Balance</td>
+      <td>Remaining Balance (RM)</td>
       <td id="rmOut">0</td>
     </tr>
     <tr>
-      <td>Monthly Cost (70%)</td>
+      <td>Monthly Cost (MC)</td>
       <td id="mcOut">0</td>
     </tr>
     <tr>
-      <td>Monthly Savings (20%)</td>
+      <td>Monthly Savings (MS)</td>
       <td id="msOut">0</td>
     </tr>
     <tr>
-      <td>For Self (10%)</td>
+      <td>For Self (S)</td>
       <td id="selfOut">0</td>
     </tr>
   </table>
 
   <script>
     function calculateBudget() {
-      // 1. Get Monthly Income (x)
+      // ইনপুট থেকে মান নেওয়া
       let x = parseFloat(document.getElementById("miInput").value);
+      let mcPerc = parseFloat(document.getElementById("mcPercent").value) / 100;
+      let msPerc = parseFloat(document.getElementById("msPercent").value) / 100;
+      let selfPerc = parseFloat(document.getElementById("selfPercent").value) / 100;
 
-      // Stop if the input is empty or invalid
       if (isNaN(x) || x < 0) {
-        alert("Please enter a valid Monthly Income.");
+        alert("অনুগ্রহ করে সঠিক মাসিক আয় লিখুন।");
         return;
       }
 
-      // 2. Calculate Daan (x * 10%) and Remaining (y = MI - D)
+      // ১. দান এবং অবশিষ্ট টাকা হিসাব
       let d = x * 0.10;
       let y = x - d;
 
-      // 3. Calculate MC, MS, and S from Remaining (y)
-      let mc = y * 0.70;
-      let ms = y * 0.20;
-      let s  = y * 0.10;
+      // ২. ব্যবহারকারীর দেওয়া শতকরা অনুযায়ী হিসাব
+      let mc = y * mcPerc;
+      let ms = y * msPerc;
+      let s  = y * selfPerc;
 
-      // 4. Display the results (rounded to 2 decimal places)
+      // ফলাফল প্রদর্শন
       document.getElementById("daanOut").innerText = d.toFixed(2);
       document.getElementById("rmOut").innerText   = y.toFixed(2);
       document.getElementById("mcOut").innerText   = mc.toFixed(2);
