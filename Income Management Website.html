@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly Budget Calculator</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 400px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0 16px 0;
+      box-sizing: border-box;
+      font-size: 16px;
+    }
+    button {
+      cursor: pointer;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    td {
+      border-bottom: 1px solid #ddd;
+      padding: 8px 4px;
+    }
+    td:last-child {
+      text-align: right;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Monthly Budget</h2>
+
+  <label for="miInput">Monthly Income (MI):</label>
+  <input type="number" id="miInput" placeholder="Enter amount (e.g. 50000)">
+  
+  <button onclick="calculateBudget()">Calculate</button>
+
+  <table>
+    <tr>
+      <td>Daan (10%)</td>
+      <td id="daanOut">0</td>
+    </tr>
+    <tr>
+      <td>Remaining Balance</td>
+      <td id="rmOut">0</td>
+    </tr>
+    <tr>
+      <td>Monthly Cost (70%)</td>
+      <td id="mcOut">0</td>
+    </tr>
+    <tr>
+      <td>Monthly Savings (20%)</td>
+      <td id="msOut">0</td>
+    </tr>
+    <tr>
+      <td>For Self (10%)</td>
+      <td id="selfOut">0</td>
+    </tr>
+  </table>
+
+  <script>
+    function calculateBudget() {
+      // 1. Get Monthly Income (x)
+      let x = parseFloat(document.getElementById("miInput").value);
+
+      // Stop if the input is empty or invalid
+      if (isNaN(x) || x < 0) {
+        alert("Please enter a valid Monthly Income.");
+        return;
+      }
+
+      // 2. Calculate Daan (x * 10%) and Remaining (y = MI - D)
+      let d = x * 0.10;
+      let y = x - d;
+
+      // 3. Calculate MC, MS, and S from Remaining (y)
+      let mc = y * 0.70;
+      let ms = y * 0.20;
+      let s  = y * 0.10;
+
+      // 4. Display the results (rounded to 2 decimal places)
+      document.getElementById("daanOut").innerText = d.toFixed(2);
+      document.getElementById("rmOut").innerText   = y.toFixed(2);
+      document.getElementById("mcOut").innerText   = mc.toFixed(2);
+      document.getElementById("msOut").innerText   = ms.toFixed(2);
+      document.getElementById("selfOut").innerText = s.toFixed(2);
+    }
+  </script>
+
+</body>
+</html>
