@@ -35,8 +35,7 @@
       width: 100%;
       padding: 10px;
       box-sizing: border-box;
-      font-size: 16px;
-      border: 1px solid #ccc;
+      font-size: 3;
       border-radius: 4px;
     }
     button {
@@ -134,25 +133,31 @@
     function calculateBudget() {
       // ইনপুট থেকে মান নেওয়া
       let x = parseFloat(document.getElementById("miInput").value);
-      let daanPerc = parseFloat(document.getElementById("daanPercent").value) / 100;
-      let mcPerc = parseFloat(document.getElementById("mcPercent").value) / 100;
-      let msPerc = parseFloat(document.getElementById("msPercent").value) / 100;
-      let selfPerc = parseFloat(document.getElementById("selfPercent").value) / 100;
+      let daanPerc = parseFloat(document.getElementById("daanPercent").value);
+      let mcPerc = parseFloat(document.getElementById("mcPercent").value);
+      let msPerc = parseFloat(document.getElementById("msPercent").value);
+      let selfPerc = parseFloat(document.getElementById("selfPercent").value);
 
       if (isNaN(x) || x < 0) {
         alert("অনুগ্রহ করে সঠিক মাসিক আয় লিখুন।");
         return;
       }
 
+      // দান, খরচ, সঞ্চয় ও নিজের অংশের মোট শতকরা চেক করা
+      if ((mcPerc + msPerc + selfPerc) > 100) {
+        alert("ভুল এন্ট্রি: খরচ, সঞ্চয় এবং নিজের অংশের শতকরা যোগফল ১০০% এর বেশি হতে পারবে না।");
+        return;
+      }
+
       // ১. সম্পূর্ণ আয় থেকে দান হিসাব করা
-      let d = x * daanPerc;
+      let d = x * (daanPerc / 100);
       // ২. দান বাদ দিয়ে অবশিষ্ট টাকা বের করা (নতুন ১০০%)
       let y = x - d;
 
       // ৩. অবশিষ্ট টাকা (y) থেকে বাকি খরচগুলোর হিসাব
-      let mc = y * mcPerc;
-      let ms = y * msPerc;
-      let s  = y * selfPerc;
+      let mc = y * (mcPerc / 100);
+      let ms = y * (msPerc / 100);
+      let s  = y * (selfPerc / 100);
 
       // ফলাফল প্রদর্শন
       document.getElementById("daanOut").innerText = d.toFixed(2);
